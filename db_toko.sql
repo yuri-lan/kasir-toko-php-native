@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 18, 2026 at 07:36 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Dec 03, 2026 at 04:55 AM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.5.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,8 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `db_toko`
 --
-CREATE DATABASE IF NOT EXISTS `db_toko` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `db_toko`;
 
 -- --------------------------------------------------------
 
@@ -29,7 +27,6 @@ USE `db_toko`;
 -- Table structure for table `log_pelanggan`
 --
 
-DROP TABLE IF EXISTS `log_pelanggan`;
 CREATE TABLE `log_pelanggan` (
   `id_log` int(11) NOT NULL,
   `aktivitas` varchar(50) DEFAULT NULL,
@@ -50,7 +47,6 @@ INSERT INTO `log_pelanggan` (`id_log`, `aktivitas`, `id_pelanggan`, `waktu`) VAL
 -- Table structure for table `log_perubahan_pelanggan`
 --
 
-DROP TABLE IF EXISTS `log_perubahan_pelanggan`;
 CREATE TABLE `log_perubahan_pelanggan` (
   `id_log` int(11) NOT NULL,
   `id_pelanggan` int(11) DEFAULT NULL,
@@ -72,7 +68,6 @@ INSERT INTO `log_perubahan_pelanggan` (`id_log`, `id_pelanggan`, `nama_lama`, `n
 -- Table structure for table `tbl_cabang`
 --
 
-DROP TABLE IF EXISTS `tbl_cabang`;
 CREATE TABLE `tbl_cabang` (
   `id_cabang` int(11) NOT NULL,
   `kota` varchar(50) DEFAULT NULL
@@ -95,7 +90,6 @@ INSERT INTO `tbl_cabang` (`id_cabang`, `kota`) VALUES
 -- Table structure for table `tbl_detail_transaksi`
 --
 
-DROP TABLE IF EXISTS `tbl_detail_transaksi`;
 CREATE TABLE `tbl_detail_transaksi` (
   `id_detail` int(11) NOT NULL,
   `id_transaksi` int(11) DEFAULT NULL,
@@ -142,7 +136,10 @@ INSERT INTO `tbl_detail_transaksi` (`id_detail`, `id_transaksi`, `id_produk`, `j
 (31, 43, 2, 1, 20000.00),
 (32, 44, 6, 1, 8000.00),
 (33, 45, 5, 1, 7000.00),
-(34, 46, 2, 1, 20000.00);
+(34, 46, 2, 1, 20000.00),
+(35, 47, 1, 1, 25000.00),
+(36, 48, 2, 1, 20000.00),
+(37, 49, 6, 1, 8000.00);
 
 -- --------------------------------------------------------
 
@@ -150,7 +147,6 @@ INSERT INTO `tbl_detail_transaksi` (`id_detail`, `id_transaksi`, `id_produk`, `j
 -- Table structure for table `tbl_kategori`
 --
 
-DROP TABLE IF EXISTS `tbl_kategori`;
 CREATE TABLE `tbl_kategori` (
   `id_kategori` int(11) NOT NULL,
   `nama_kategori` varchar(50) NOT NULL
@@ -171,7 +167,6 @@ INSERT INTO `tbl_kategori` (`id_kategori`, `nama_kategori`) VALUES
 -- Table structure for table `tbl_pelanggan`
 --
 
-DROP TABLE IF EXISTS `tbl_pelanggan`;
 CREATE TABLE `tbl_pelanggan` (
   `id_pelanggan` int(11) NOT NULL,
   `nama_pelanggan` varchar(100) DEFAULT NULL,
@@ -200,7 +195,6 @@ INSERT INTO `tbl_pelanggan` (`id_pelanggan`, `nama_pelanggan`, `kota`) VALUES
 --
 -- Triggers `tbl_pelanggan`
 --
-DROP TRIGGER IF EXISTS `after_insert_pelanggan`;
 DELIMITER $$
 CREATE TRIGGER `after_insert_pelanggan` AFTER INSERT ON `tbl_pelanggan` FOR EACH ROW BEGIN
     INSERT INTO log_pelanggan (aktivitas, id_pelanggan)
@@ -208,7 +202,6 @@ CREATE TRIGGER `after_insert_pelanggan` AFTER INSERT ON `tbl_pelanggan` FOR EACH
 END
 $$
 DELIMITER ;
-DROP TRIGGER IF EXISTS `after_update_pelanggan`;
 DELIMITER $$
 CREATE TRIGGER `after_update_pelanggan` AFTER UPDATE ON `tbl_pelanggan` FOR EACH ROW BEGIN
     INSERT INTO log_perubahan_pelanggan (id_pelanggan, nama_lama, nama_baru)
@@ -223,7 +216,6 @@ DELIMITER ;
 -- Table structure for table `tbl_pelunasan`
 --
 
-DROP TABLE IF EXISTS `tbl_pelunasan`;
 CREATE TABLE `tbl_pelunasan` (
   `id_pelunasan` int(11) NOT NULL,
   `id_transaksi` int(11) NOT NULL,
@@ -244,7 +236,6 @@ INSERT INTO `tbl_pelunasan` (`id_pelunasan`, `id_transaksi`, `nominal`, `waktu`)
 -- Table structure for table `tbl_produk`
 --
 
-DROP TABLE IF EXISTS `tbl_produk`;
 CREATE TABLE `tbl_produk` (
   `id_produk` int(11) NOT NULL,
   `id_kategori` int(11) DEFAULT NULL,
@@ -258,12 +249,12 @@ CREATE TABLE `tbl_produk` (
 --
 
 INSERT INTO `tbl_produk` (`id_produk`, `id_kategori`, `nama_produk`, `harga`, `stok`) VALUES
-(1, 1, 'Nasi Goreng', 25000.00, 46),
-(2, 1, 'Mie Ayam', 20000.00, 46),
+(1, 1, 'Nasi Goreng', 25000.00, 45),
+(2, 1, 'Mie Ayam', 20000.00, 45),
 (3, 1, 'Ayam Geprek', 22000.00, 45),
 (4, 2, 'Es Teh Manis', 5000.00, 99),
 (5, 2, 'Es Jeruk', 7000.00, 96),
-(6, 2, 'Kopi Hitam', 8000.00, 88),
+(6, 2, 'Kopi Hitam', 8000.00, 87),
 (7, 3, 'Keripik Kentang', 12000.00, 15),
 (8, 3, 'Coklat Batang', 15000.00, 22),
 (9, 2, 'Susu beruang', 100000.00, 100),
@@ -275,7 +266,6 @@ INSERT INTO `tbl_produk` (`id_produk`, `id_kategori`, `nama_produk`, `harga`, `s
 -- Table structure for table `tbl_transaksi`
 --
 
-DROP TABLE IF EXISTS `tbl_transaksi`;
 CREATE TABLE `tbl_transaksi` (
   `id_transaksi` int(11) NOT NULL,
   `tanggal` datetime DEFAULT NULL,
@@ -285,65 +275,70 @@ CREATE TABLE `tbl_transaksi` (
   `kembalian` decimal(12,2) DEFAULT 0.00,
   `metode_pembayaran` varchar(20) DEFAULT 'Tunai',
   `status_bayar` varchar(30) DEFAULT 'Lunas',
-  `status_pengiriman` varchar(30) DEFAULT 'Selesai'
+  `status_pengiriman` varchar(30) DEFAULT 'Selesai',
+  `merchant_order_id` varchar(255) DEFAULT NULL,
+  `reference_duitku` varchar(255) DEFAULT NULL,
+  `payment_url` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `tbl_transaksi`
 --
 
-INSERT INTO `tbl_transaksi` (`id_transaksi`, `tanggal`, `id_pelanggan`, `total_belanja`, `uang_bayar`, `kembalian`, `metode_pembayaran`, `status_bayar`, `status_pengiriman`) VALUES
-(1, '2026-10-01 00:00:00', 1, 250000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(2, '2026-10-02 00:00:00', 2, 350000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(3, '2026-10-03 00:00:00', 1, 150000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(4, '2026-10-04 00:00:00', 3, 500000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(5, '2026-10-05 00:00:00', 4, 275000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(6, '2026-10-06 00:00:00', 2, 425000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(7, '2026-10-07 00:00:00', 5, 180000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(8, '2026-10-08 00:00:00', 6, 620000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(9, '2026-10-09 00:00:00', 7, 310000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(10, '2026-10-10 00:00:00', 8, 145000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(11, '2026-10-11 00:00:00', 9, 480000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(12, '2026-10-12 00:00:00', 10, 390000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(13, '2026-10-13 00:00:00', 3, 220000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(14, '2026-10-14 00:00:00', 1, 175000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(15, '2026-10-15 00:00:00', 5, 260000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(16, '2026-10-16 00:00:00', 7, 540000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(17, '2026-10-17 00:00:00', 2, 310000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(18, '2026-10-18 00:00:00', 9, 125000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(19, '2026-10-19 00:00:00', 4, 450000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(20, '2026-10-20 00:00:00', 6, 280000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(21, '2026-11-02 00:00:00', 1, 200000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(22, '2026-11-16 00:00:00', 1, 50000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(23, '2026-11-16 00:00:00', 1, 148000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(24, '2026-11-16 00:00:00', 6, 20000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(25, '2026-11-16 00:00:00', 13, 30000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(26, '2026-11-16 00:00:00', 1, 37000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(27, '2026-11-16 00:00:00', 4, 20000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(28, '2026-11-16 00:00:00', 6, 25000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(29, '2026-11-16 00:00:00', 11, 120000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(30, '2026-11-16 00:00:00', 11, 25000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(31, '2026-11-16 00:00:00', 4, 8000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(32, '2026-11-16 00:00:00', 3, 8000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(33, '2026-11-16 00:00:00', 4, 8000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(34, '2026-11-16 00:00:00', 2, 8000.00, 10000.00, 2000.00, 'Tunai', 'Lunas', 'Selesai'),
-(35, '2026-11-16 00:00:00', 2, 15000.00, 50000.00, 35000.00, 'Tunai', 'Lunas', 'Selesai'),
-(36, '2026-11-16 00:00:00', 11, 5000.00, 20000.00, 15000.00, 'Tunai', 'Lunas', 'Selesai'),
-(37, '2026-11-16 00:00:00', 10, 29000.00, 50000.00, 21000.00, 'Tunai', 'Lunas', 'Selesai'),
-(38, '2026-11-16 00:00:00', 13, 28000.00, 50000.00, 22000.00, 'Tunai', 'Lunas', 'Selesai'),
-(39, '2026-11-16 00:00:00', 13, 20000.00, 15000.00, 5000.00, 'Utang', 'Lunas', 'Selesai'),
-(40, '2026-11-16 00:00:00', 11, 20000.00, 20000.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(41, '2026-11-18 00:00:00', 3, 20000.00, 10000.00, 0.00, 'Utang (Lunas)', 'Lunas', 'Selesai'),
-(42, '2026-11-18 00:00:00', 4, 20000.00, 20000.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(43, '2026-11-18 13:00:36', 1, 20000.00, 20000.00, 0.00, 'Transfer', 'Lunas', 'Selesai'),
-(44, '2026-11-18 13:30:09', 11, 8000.00, 8000.00, 0.00, 'Tunai', 'Lunas', 'Selesai'),
-(45, '2026-11-18 13:30:46', 7, 7000.00, 10000.00, 3000.00, 'Tunai', 'Lunas', 'Selesai'),
-(46, '2026-11-18 13:31:13', 1, 20000.00, 20000.00, 0.00, 'Transfer', 'Lunas', 'Proses Packing');
+INSERT INTO `tbl_transaksi` (`id_transaksi`, `tanggal`, `id_pelanggan`, `total_belanja`, `uang_bayar`, `kembalian`, `metode_pembayaran`, `status_bayar`, `status_pengiriman`, `merchant_order_id`, `reference_duitku`, `payment_url`) VALUES
+(1, '2026-10-01 00:00:00', 1, 250000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(2, '2026-10-02 00:00:00', 2, 350000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(3, '2026-10-03 00:00:00', 1, 150000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(4, '2026-10-04 00:00:00', 3, 500000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(5, '2026-10-05 00:00:00', 4, 275000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(6, '2026-10-06 00:00:00', 2, 425000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(7, '2026-10-07 00:00:00', 5, 180000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(8, '2026-10-08 00:00:00', 6, 620000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(9, '2026-10-09 00:00:00', 7, 310000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(10, '2026-10-10 00:00:00', 8, 145000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(11, '2026-10-11 00:00:00', 9, 480000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(12, '2026-10-12 00:00:00', 10, 390000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(13, '2026-10-13 00:00:00', 3, 220000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(14, '2026-10-14 00:00:00', 1, 175000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(15, '2026-10-15 00:00:00', 5, 260000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(16, '2026-10-16 00:00:00', 7, 540000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(17, '2026-10-17 00:00:00', 2, 310000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(18, '2026-10-18 00:00:00', 9, 125000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(19, '2026-10-19 00:00:00', 4, 450000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(20, '2026-10-20 00:00:00', 6, 280000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(21, '2026-11-02 00:00:00', 1, 200000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(22, '2026-11-16 00:00:00', 1, 50000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(23, '2026-11-16 00:00:00', 1, 148000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(24, '2026-11-16 00:00:00', 6, 20000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(25, '2026-11-16 00:00:00', 13, 30000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(26, '2026-11-16 00:00:00', 1, 37000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(27, '2026-11-16 00:00:00', 4, 20000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(28, '2026-11-16 00:00:00', 6, 25000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(29, '2026-11-16 00:00:00', 11, 120000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(30, '2026-11-16 00:00:00', 11, 25000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(31, '2026-11-16 00:00:00', 4, 8000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(32, '2026-11-16 00:00:00', 3, 8000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(33, '2026-11-16 00:00:00', 4, 8000.00, 0.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(34, '2026-11-16 00:00:00', 2, 8000.00, 10000.00, 2000.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(35, '2026-11-16 00:00:00', 2, 15000.00, 50000.00, 35000.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(36, '2026-11-16 00:00:00', 11, 5000.00, 20000.00, 15000.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(37, '2026-11-16 00:00:00', 10, 29000.00, 50000.00, 21000.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(38, '2026-11-16 00:00:00', 13, 28000.00, 50000.00, 22000.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(39, '2026-11-16 00:00:00', 13, 20000.00, 15000.00, 5000.00, 'Utang', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(40, '2026-11-16 00:00:00', 11, 20000.00, 20000.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(41, '2026-11-18 00:00:00', 3, 20000.00, 10000.00, 0.00, 'Utang (Lunas)', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(42, '2026-11-18 00:00:00', 4, 20000.00, 20000.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(43, '2026-11-18 13:00:36', 1, 20000.00, 20000.00, 0.00, 'Transfer', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(44, '2026-11-18 13:30:09', 11, 8000.00, 8000.00, 0.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(45, '2026-11-18 13:30:46', 7, 7000.00, 10000.00, 3000.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL),
+(46, '2026-11-18 13:31:13', 1, 20000.00, 20000.00, 0.00, 'Transfer', 'Lunas', 'Proses Packing', NULL, NULL, NULL),
+(47, '2026-12-03 10:47:01', 13, 25000.00, 0.00, 0.00, 'Duitku (VA)', 'Belum Lunas', 'Menunggu Pembayaran', 'ORD-47-1796270038', 'DS38185260JDGJT5LT023KXE', 'https://sandbox.duitku.com/topup/topupdirectv2.aspx?ref=VA26QK8NDVBAGQDSD6E'),
+(48, '2026-12-03 10:54:37', 13, 20000.00, 0.00, 0.00, 'Duitku (VA)', 'Belum Lunas', 'Menunggu Pembayaran', 'ORD-48-1796270079', 'DS3818526IY78OMUMB3HMM7D', 'https://sandbox.duitku.com/topup/topupdirectv2.aspx?ref=VA266RNUHKOXUDJBCP1'),
+(49, '2026-12-03 10:55:22', 3, 8000.00, 10000.00, 2000.00, 'Tunai', 'Lunas', 'Selesai', NULL, NULL, NULL);
 
 --
 -- Triggers `tbl_transaksi`
 --
-DROP TRIGGER IF EXISTS `before_insert_transaksi`;
 DELIMITER $$
 CREATE TRIGGER `before_insert_transaksi` BEFORE INSERT ON `tbl_transaksi` FOR EACH ROW BEGIN
     IF NEW.total_belanja < 0 THEN
@@ -360,7 +355,6 @@ DELIMITER ;
 -- Table structure for table `tbl_user`
 --
 
-DROP TABLE IF EXISTS `tbl_user`;
 CREATE TABLE `tbl_user` (
   `id_user` int(11) NOT NULL,
   `username` varchar(50) NOT NULL,
@@ -389,7 +383,7 @@ INSERT INTO `tbl_user` (`id_user`, `username`, `password`, `nama_lengkap`, `role
 (12, 'joko10', '$2y$10$dMl/6DaGZOIM8EfxxEd.ZOZ5QNrVyrdJphVeXm5yPXgIvQ7xo5qkO', 'Joko', 'pelanggan', 10),
 (13, 'kiki11', '$2y$10$Z6P4suiMYoqua27SzxPm7.JWreekHN3olQ4oA6WwPT5RciN.G0Ize', 'Kiki', 'pelanggan', 11),
 (14, 'kiki12', '$2y$10$9WvXwxDAF4ioIzRhNij8/OFaeM1ZpvmGJJH509biRHAMTKn/MH6hC', 'Kiki', 'pelanggan', 12),
-(15, 'rinawijaya13', '$2y$10$WFs69D1dqrIBrZRSvvmlp.Eye6Vpfy5KcI3GNpIQFENo.2Bh9HZ9m', 'Rina Wijaya', 'pelanggan', 13);
+(15, 'rinawijaya13', '$2y$12$.oaske0r4rym7T8j3KCpF.asfM4gzuuJ1ec.6sIYrMlAS5O0q62le', 'Rina Wijaya', 'pelanggan', 13);
 
 -- --------------------------------------------------------
 
@@ -397,7 +391,6 @@ INSERT INTO `tbl_user` (`id_user`, `username`, `password`, `nama_lengkap`, `role
 -- Stand-in structure for view `view_detail_penjualan`
 -- (See below for the actual view)
 --
-DROP VIEW IF EXISTS `view_detail_penjualan`;
 CREATE TABLE `view_detail_penjualan` (
 `id_transaksi` int(11)
 ,`tanggal` datetime
@@ -414,7 +407,6 @@ CREATE TABLE `view_detail_penjualan` (
 -- Stand-in structure for view `view_laporan_transaksi`
 -- (See below for the actual view)
 --
-DROP VIEW IF EXISTS `view_laporan_transaksi`;
 CREATE TABLE `view_laporan_transaksi` (
 `id_transaksi` int(11)
 ,`tanggal` datetime
@@ -429,43 +421,12 @@ CREATE TABLE `view_laporan_transaksi` (
 -- Stand-in structure for view `view_total_belanja`
 -- (See below for the actual view)
 --
-DROP VIEW IF EXISTS `view_total_belanja`;
 CREATE TABLE `view_total_belanja` (
 `id_pelanggan` int(11)
 ,`nama_pelanggan` varchar(100)
 ,`total_transaksi` bigint(21)
 ,`total_belanja` decimal(34,2)
 );
-
--- --------------------------------------------------------
-
---
--- Structure for view `view_detail_penjualan`
---
-DROP TABLE IF EXISTS `view_detail_penjualan`;
-
-DROP VIEW IF EXISTS `view_detail_penjualan`;
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_detail_penjualan`  AS SELECT `t`.`id_transaksi` AS `id_transaksi`, `t`.`tanggal` AS `tanggal`, `p`.`nama_pelanggan` AS `nama_pelanggan`, `pr`.`nama_produk` AS `nama_produk`, `d`.`jumlah` AS `jumlah`, `pr`.`harga` AS `harga`, `d`.`subtotal` AS `subtotal` FROM (((`tbl_transaksi` `t` join `tbl_pelanggan` `p` on(`t`.`id_pelanggan` = `p`.`id_pelanggan`)) join `tbl_detail_transaksi` `d` on(`t`.`id_transaksi` = `d`.`id_transaksi`)) join `tbl_produk` `pr` on(`d`.`id_produk` = `pr`.`id_produk`)) ;
-
--- --------------------------------------------------------
-
---
--- Structure for view `view_laporan_transaksi`
---
-DROP TABLE IF EXISTS `view_laporan_transaksi`;
-
-DROP VIEW IF EXISTS `view_laporan_transaksi`;
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_laporan_transaksi`  AS SELECT `t`.`id_transaksi` AS `id_transaksi`, `t`.`tanggal` AS `tanggal`, `p`.`nama_pelanggan` AS `nama_pelanggan`, `p`.`kota` AS `kota`, `t`.`total_belanja` AS `total_belanja` FROM (`tbl_transaksi` `t` join `tbl_pelanggan` `p` on(`t`.`id_pelanggan` = `p`.`id_pelanggan`)) ;
-
--- --------------------------------------------------------
-
---
--- Structure for view `view_total_belanja`
---
-DROP TABLE IF EXISTS `view_total_belanja`;
-
-DROP VIEW IF EXISTS `view_total_belanja`;
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_total_belanja`  AS SELECT `p`.`id_pelanggan` AS `id_pelanggan`, `p`.`nama_pelanggan` AS `nama_pelanggan`, count(`t`.`id_transaksi`) AS `total_transaksi`, coalesce(sum(`t`.`total_belanja`),0) AS `total_belanja` FROM (`tbl_pelanggan` `p` left join `tbl_transaksi` `t` on(`p`.`id_pelanggan` = `t`.`id_pelanggan`)) GROUP BY `p`.`id_pelanggan`, `p`.`nama_pelanggan` ;
 
 --
 -- Indexes for dumped tables
@@ -565,7 +526,7 @@ ALTER TABLE `tbl_cabang`
 -- AUTO_INCREMENT for table `tbl_detail_transaksi`
 --
 ALTER TABLE `tbl_detail_transaksi`
-  MODIFY `id_detail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `id_detail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT for table `tbl_kategori`
@@ -595,13 +556,40 @@ ALTER TABLE `tbl_produk`
 -- AUTO_INCREMENT for table `tbl_transaksi`
 --
 ALTER TABLE `tbl_transaksi`
-  MODIFY `id_transaksi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=47;
+  MODIFY `id_transaksi` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
 
 --
 -- AUTO_INCREMENT for table `tbl_user`
 --
 ALTER TABLE `tbl_user`
   MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `view_detail_penjualan`
+--
+DROP TABLE IF EXISTS `view_detail_penjualan`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_detail_penjualan`  AS SELECT `t`.`id_transaksi` AS `id_transaksi`, `t`.`tanggal` AS `tanggal`, `p`.`nama_pelanggan` AS `nama_pelanggan`, `pr`.`nama_produk` AS `nama_produk`, `d`.`jumlah` AS `jumlah`, `pr`.`harga` AS `harga`, `d`.`subtotal` AS `subtotal` FROM (((`tbl_transaksi` `t` join `tbl_pelanggan` `p` on(`t`.`id_pelanggan` = `p`.`id_pelanggan`)) join `tbl_detail_transaksi` `d` on(`t`.`id_transaksi` = `d`.`id_transaksi`)) join `tbl_produk` `pr` on(`d`.`id_produk` = `pr`.`id_produk`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `view_laporan_transaksi`
+--
+DROP TABLE IF EXISTS `view_laporan_transaksi`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_laporan_transaksi`  AS SELECT `t`.`id_transaksi` AS `id_transaksi`, `t`.`tanggal` AS `tanggal`, `p`.`nama_pelanggan` AS `nama_pelanggan`, `p`.`kota` AS `kota`, `t`.`total_belanja` AS `total_belanja` FROM (`tbl_transaksi` `t` join `tbl_pelanggan` `p` on(`t`.`id_pelanggan` = `p`.`id_pelanggan`)) ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `view_total_belanja`
+--
+DROP TABLE IF EXISTS `view_total_belanja`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_total_belanja`  AS SELECT `p`.`id_pelanggan` AS `id_pelanggan`, `p`.`nama_pelanggan` AS `nama_pelanggan`, count(`t`.`id_transaksi`) AS `total_transaksi`, coalesce(sum(`t`.`total_belanja`),0) AS `total_belanja` FROM (`tbl_pelanggan` `p` left join `tbl_transaksi` `t` on(`p`.`id_pelanggan` = `t`.`id_pelanggan`)) GROUP BY `p`.`id_pelanggan`, `p`.`nama_pelanggan` ;
 
 --
 -- Constraints for dumped tables

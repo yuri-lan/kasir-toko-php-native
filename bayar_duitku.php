@@ -23,7 +23,7 @@ $payment_url     = $trx['payment_url'] ?? '';
 $merchantOrderId = $trx['merchant_order_id'] ?? '';
 $referenceDuitku = $trx['reference_duitku'] ?? '';
 
-// 1. Cek status pembayaran ke API Duitku (berguna saat testing di localhost tanpa callback publik)
+// 1. Cek status pembayaran ke API Duitku
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cek_status_duitku'])) {
     $order_cek = $trx['merchant_order_id'] ?? '';
     if (!empty($order_cek)) {
@@ -116,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['payment_method'])) {
     }
 }
 
-// Refresh data transaksi terbaru jika belum lunas
+// Refresh data transaksi terbaru
 $q_latest = mysqli_query($koneksi, "SELECT * FROM tbl_transaksi WHERE id_transaksi = '$id_trx'");
 $trx_latest = mysqli_fetch_assoc($q_latest);
 if ($trx_latest) {
@@ -168,7 +168,7 @@ $payment_methods = $data_method['paymentFee'] ?? [];
         .btn-pilih:hover { background: #4A1320; }
         .btn-link { display: inline-block; margin-top: 10px; margin-right: 6px; padding: 11px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13px; border: none; }
         .btn-primary { background: var(--maroon); color: #fff; }
-        .btn-demo { background: #F4EFE6; color: var(--maroon); border: 1px solid var(--gold); cursor: pointer; }
+        .btn-demo { background: #F4EFE6; color: var(--maroon); border: 1px solid var(--gold); cursor: pointer; text-decoration: none; }
         .err { background: #FEE2E2; color: #991B1B; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-size: 13px; }
         .ready-box { background: #F0FDF4; border: 1px solid #BBF7D0; padding: 18px; border-radius: 10px; margin-bottom: 20px; }
     </style>
@@ -199,7 +199,7 @@ $payment_methods = $data_method['paymentFee'] ?? [];
             <?php endif; ?>
 
             <div style="margin-top: 8px;">
-                <a href="<?= htmlspecialchars($payment_url) ?>" class="btn-link btn-primary">Bayar di Halaman Duitku</a>
+                <a href="<?= htmlspecialchars($payment_url) ?>" target="_blank" class="btn-link btn-primary">Bayar di Halaman Duitku</a>
                 <a href="https://sandbox.duitku.com/payment/demo/demosuccesstransaction.aspx" target="_blank" class="btn-link btn-demo">Buka Demo Sukses Duitku</a>
                 <form method="POST" style="display: inline-block;">
                     <button type="submit" name="cek_status_duitku" class="btn-link btn-demo">Sudah Bayar / Cek Status</button>
@@ -233,7 +233,7 @@ $payment_methods = $data_method['paymentFee'] ?? [];
                 </div>
             </form>
         <?php else: ?>
-            <p style="font-size: 13px; color: #888;">Daftar metode pembayaran belum muncul. Pastikan <code>DUITKU_API_KEY</code> di <code>duitku_config.php</code> sudah diisi dan server PHP mendukung cURL.</p>
+            <p style="font-size: 13px; color: #888;">Daftar metode pembayaran belum muncul. Pastikan <code>DUITKU_API_KEY</code> di <code>duitku_config.php</code> sudah benar.</p>
         <?php endif; ?>
     <?php endif; ?>
 

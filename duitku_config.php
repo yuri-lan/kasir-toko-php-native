@@ -3,7 +3,7 @@ define('DUITKU_MERCHANT_CODE', 'DS38185');
 define('DUITKU_API_KEY', '19d538c21da14d59e2eaf6279d828494');
 define('DUITKU_IS_SANDBOX', true); // true = sandbox, false = production
 
-define('BASE_URL', 'http://localhost/kasir_toko');
+define('BASE_URL', 'http://localhost/kasir-toko-php-native');
 
 // Callback URL sesuai setting proyek di dashboard Duitku
 define('DUITKU_CALLBACK_URL', 'https://strerida.my.id/lita/callback.php');
